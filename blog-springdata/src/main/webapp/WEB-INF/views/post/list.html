@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout :: head"></head>
+
+<body>
+<nav th:replace="layout :: menu"></nav>
+
+<h3 th:text="${categoryName != null ? 'Posts in category: ' + categoryName : 'All Posts'}"></h3>
+
+<div style="margin-bottom: 10px;">
+    <form th:action="@{/posts}" method="get">
+        <input type="text" name="search" th:value="${search}" placeholder="Search title..." style="width:250px">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Created At</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="post : ${posts}">
+        <td th:text="${post.title}"></td>
+        <td th:text="${post.category.name}"></td>
+        <td th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+        <td>
+            <a th:href="@{/posts/{id}/view(id=${post.id})}">View</a> |
+            <a th:href="@{/posts/{id}/edit(id=${post.id})}">Edit</a> |
+            <a th:href="@{/posts/{id}/delete(id=${post.id})}">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- PAGING -->
+<div style="margin-top: 15px; text-align:center;">
+    <a th:if="${posts.hasPrevious()}" th:href="@{/posts(page=${posts.number - 1})}">Previous</a>
+
+    <span th:text="${posts.number + 1}"></span> /
+    <span th:text="${posts.totalPages}"></span>
+
+    <a th:if="${posts.hasNext()}" th:href="@{/posts(page=${posts.number + 1})}">Next</a>
+</div>
+
+<footer th:replace="layout :: footer"></footer>
+</body>
+</html>

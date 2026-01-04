@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="layout :: head"></head>
+
+<body>
+<nav th:replace="layout :: menu"></nav>
+
+<h3>Post Detail</h3>
+
+<p><strong>Title:</strong> <span th:text="${post.title}"></span></p>
+
+<p><strong>Category:</strong> <span th:text="${post.category.name}"></span></p>
+
+<p><strong>Created At:</strong>
+    <span th:text="${#temporals.format(post.createdAt, 'dd/MM/yyyy HH:mm')}"></span>
+</p>
+
+<p><strong>Content:</strong></p>
+<p th:text="${post.content}"></p>
+
+<a th:href="@{/posts}">Back to list</a>
+
+<footer th:replace="layout :: footer"></footer>
+
+</body>
+</html>

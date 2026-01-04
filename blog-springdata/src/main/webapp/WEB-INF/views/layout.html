@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Blog System</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        nav a { margin-right: 15px; font-weight: bold; }
+        .container { margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 10px; }
+        h3 { background: #0af; color: white; padding: 10px; }
+    </style>
+</head>
+
+<body>
+
+<nav th:fragment="menu">
+    <a th:href="@{/posts}">Posts</a>
+    <a th:href="@{/posts/create}">Create Post</a>
+    <a th:href="@{/categories}">Categories</a>
+    <a th:href="@{/categories/create}">Create Category</a>
+</nav>
+
+<div class="container" th:fragment="content"></div>
+
+<footer th:fragment="footer">
+    <p style="margin-top: 20px; text-align:center;">© 2025 Blog System - CodeGym</p>
+</footer>
+
+</body>
+</html>
